@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- sign in page start -->
+<div class="w-full p-5 bg-slate-950">
+    <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+
+        <div class="w-140 mt-7 bg-white border-2 border-gray-300 rounded-lg m-auto flex flex-col justify-between p-4 gap-4">
+             {% include 'alert.html' %}
+            <h1 class="text-3xl font-semibold">Sign up</h1>
+
+            <div class="flex gap-3">
+                <div class="flex flex-col gap-2">
+                    <label class="text-2xl text-gray-600">First Name</label>
+                    {{ form.first_name }}
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-2xl text-gray-600">Last Name</label>
+                    {{ form.last_name }}
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2 font-semibold">
+                <label class="text-2xl text-gray-600">Email</label>
+                {{ form.email }}
+            </div>
+
+            <div class="flex flex-col gap-2 font-semibold">
+                <label class="text-2xl text-gray-600">Phone no.</label>
+                {{ form.phone_number }}
+            </div>
+
+            <div class="flex gap-3">
+                <div class="flex flex-col gap-3">
+                    <label class="text-2xl text-gray-600">Create password</label>
+                    {{ form.password }}
+                </div>
+                <div class="flex flex-col gap-3">
+                    <label class="text-2xl text-gray-600">Repeat password</label>
+                    {{ form.confirm_password }}
+                </div>
+            </div>
+
+            <button class="bg-blue-600 text-2xl p-2 rounded-lg cursor-pointer active:scale-95 text-white">
+                Register
+            </button>
+
+            <!-- form errors -->
+            {{ form.non_field_errors }}
+            {{ form.email.errors }}
+            {{ form.phone_number.errors }}
+            {{ form.password.errors }}
+            {{ form.confirm_password.errors }}
+
+        </div>
+    </form>
+
+    <div class="mb-6">
+        <h3 class="text-center text-xl pt-3 text-gray-600 pb-14">
+            <a href="{% url 'login' %}">Don't have account? login </a>
+        </h3>
+    </div>
+</div>
+<!-- sign in page end -->
+
+{% endblock %}

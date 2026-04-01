@@ -1,0 +1,168 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase</title>
+
+    <!-- Tailwind CSS -->
+    {% tailwind_css %}
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="bg-gray-50">
+
+<!-- HEADER -->
+<header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+
+        <!-- LOGO -->
+        <div class="flex items-center gap-3">
+            <a href="{% url 'home'%}" class="w-20 h-20 block">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.rW4a4ZrPdw8zAIVyGGoYXQHaE2?pid=Api&P=0&h=180" 
+                     class="w-full h-full object-cover rounded-2xl" alt="Logo">
+            </a>
+            <div>
+                <a href="{% url 'home'%}" class="block">
+                    <h1 class="text-xl font-semibold">Bootstrap</h1>
+                </a>
+                <a href="{% url 'home'%}" class="block">
+                    <h3 class="text-xl font-semibold text-blue-500">Ecommerce</h3>
+                </a>
+            </div>
+        </div>
+
+        <!-- CATEGORY DROPDOWN -->
+        <div class="relative">
+            <input type="checkbox" id="catToggle" class="hidden peer">
+            <label for="catToggle" 
+                   class="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded cursor-pointer hover:bg-blue-600 transition">
+                <i class="fa-solid fa-bars"></i>
+                <span>All Categories</span>
+            </label>
+
+            <div class="absolute left-0 mt-2 w-44 bg-white border border-gray-300 rounded shadow-lg hidden peer-checked:block z-50">
+                <ul class="py-2">
+                    <li class="px-4 py-2 hover:bg-blue-50">
+                        <a href="{% url 'store' %}" class="text-gray-700 font-medium block">All Products</a>
+                    </li>
+                    {% for i in links %}
+                    <li class="px-4 py-2 hover:bg-blue-50">
+                        <a href="{{i.get_url}}" class="text-gray-700 font-medium block">{{ i.category_name }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+       
+
+        <!-- STORE BUTTON -->
+        <a href="{% url 'store' %}" class="px-4 py-2 border-2 border-blue-600 text-blue-600 rounded hover:bg-blue-600 hover:text-white transition">
+            Store
+        </a>
+
+        <!-- SEARCH BAR -->
+        <form action="{% url 'search' %}" method="GET" class="flex flex-1 max-w-xl mx-2">
+            <input type="text" name="keyword" placeholder="Search..." 
+                   class="flex-1 border border-gray-300 p-2 rounded-l text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded-r hover:bg-blue-800 transition">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
+         <div><a href="{% url 'tracking'%}" class="border-2 text-center border-blue-700 rounded text-blue-700 cursor-pointer active:scale-95 p-2">My order</a></div>
+
+        <!-- CART & USER INFO -->
+        <div class="flex items-center gap-4">
+            <div class="relative">
+                <a href="{% url 'cart' %}" class="w-14 h-14 flex items-center justify-center border-2 border-gray-600 rounded-full text-gray-600 hover:text-blue-600 transition">
+                    <i class="fa-solid fa-cart-arrow-down text-2xl"></i>
+                </a>
+                <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white text-center text-sm">
+                    {{cart_count}}
+                </span>
+            </div>
+
+            <div>
+                {% if user.id is None %}
+                    <p class="text-gray-500 text-sm">Welcome</p>
+                    <h4 class="text-gray-700 text-sm">
+                        <a href="{% url 'login' %}" class="hover:text-blue-500">Sign in</a> | 
+                        <a href="{% url 'register' %}" class="hover:text-blue-500">Register</a>
+                    </h4>
+                {% else %}
+                    <p class="text-gray-500 text-sm">Welcome {{user.first_name}}</p>
+                    <h4 class="text-gray-700 text-sm">
+                        <a href="{% url 'dashboard' %}" class="hover:text-blue-500">Dashboard</a> | 
+                        <a href="{% url 'logout' %}" class="hover:text-blue-500">Logout</a>
+                    </h4>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<!-- CONTENT -->
+
+    {% block content %}
+    {% endblock %}
+
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 pt-12 pb-6 mt-12">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <div>
+            <h2 class="text-2xl font-bold text-white mb-4">ShopEase</h2>
+            <p class="text-sm text-gray-400">
+                Best products at the best prices. Fast delivery and secure payment guaranteed.
+            </p>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+            <ul class="space-y-2 text-sm">
+                <li><a href="#" class="hover:text-white transition">Home</a></li>
+                <li><a href="#" class="hover:text-white transition">Shop</a></li>
+                <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                <li><a href="#" class="hover:text-white transition">Contact</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-semibold text-white mb-4">Customer Service</h3>
+            <ul class="space-y-2 text-sm">
+                <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                <li><a href="#" class="hover:text-white transition">Returns</a></li>
+                <li><a href="#" class="hover:text-white transition">Shipping</a></li>
+                <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-semibold text-white mb-4">Subscribe</h3>
+            <p class="text-sm text-gray-400 mb-3">
+                Get updates about new products & offers.
+            </p>
+            <div class="flex">
+                <input type="email" placeholder="Enter your email"
+                       class="w-full px-3 py-2 rounded-l-md bg-gray-800 text-white focus:outline-none"/>
+                <button class="bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded-r-md text-black font-semibold transition">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-500">
+        © 2026 ShopEase. All rights reserved.
+    </div>
+</footer>
+
+<script src="{% static 'JS/script.js' %}"></script>
+</body>
+</html>

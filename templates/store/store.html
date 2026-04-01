@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w-full h-20 bg-pink-100">
+    {% if 'search' in request.path %}
+    <h1 class="text-4xl font-bold text-black text-center pt-4 pl-7">Search Result</h1>
+    {% else %}
+    <h1 class="text-4xl font-bold text-black text-center pt-4 pl-7">Our Store</h1>
+    {% endif %}
+</div>
+
+<div class="w-full flex p-3">
+
+    <div>
+        <div class="w-full rounded-t-lg flex justify-between p-4 border-t-2 border-l-2 border-r-2 border-gray-600">
+            <div>
+                <h2 class="text-2xl text-blue-500 font-semibold">Categories</h2>
+                <div class="flex flex-col gap-3 mt-4 text-xl text-gray-600">
+                    <a href="{% url 'store' %}"><h1>All products</h1></a> 
+                    {% for i in links %}
+                        <a href="{{i.get_url}}"><h1>{{i.category_name}}</h1></a> 
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div>
+                <select>
+                    <option value="people">People</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="w-full h-40 border-2 border-gray-600">
+            <div class="flex justify-between p-4">
+                <div>
+                    <h1 class="text-2xl font-semibold text-blue-600">Sizes</h1>
+                </div>
+                <div>
+                    <select>
+                        <option value="people">Select</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-between p-4">
+                <div class="w-13 p-2 bg-amber-300 flex justify-center items-center text-2xl font-semibold rounded-sm"><h1>XS</h1></div>
+                <div class="w-13 p-2 bg-amber-300 flex justify-center items-center text-2xl font-semibold rounded-sm"><h1>SM</h1></div>
+                <div class="w-13 p-2 bg-amber-300 flex justify-center items-center text-2xl font-semibold rounded-sm"><h1>LG</h1></div>
+                <div class="w-13 p-2 bg-amber-300 flex justify-center items-center text-2xl font-semibold rounded-sm"><h1>XXL</h1></div>
+            </div>
+        </div>
+
+        <div class="w-full p-3 border-b-2 border-l-2 border-r-2 border-gray-600">
+            <div class="flex justify-between p-4">
+                <div>
+                    <h1 class="text-2xl font-semibold text-blue-600">Price Range</h1>
+                </div>
+                <div>
+                    <select>
+                        <option value="people">Select</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <h2 class="pl-4 text-xl text-gray-600">MIN</h2>
+                <h2 class="pr-4 text-xl text-gray-600">MAX</h2>
+            </div>
+
+            <div class="flex gap-4 p-4">
+                <div class="w-40 border-2 border-gray-600 rounded-sm flex justify-between">
+                    <div class="flex p-3 w-full justify-between">
+                        <h1 class="text-xl text-gray-600">$0</h1>
+                        <select>
+                            <option value="mobile">Select</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="w-40 border-2 border-gray-600 rounded-sm">
+                    <div class="flex p-3 w-full justify-between">
+                        <h1 class="text-xl text-gray-600">$50</h1>
+                        <select>
+                            <option value="mobile">Select</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <button class="w-full text-white p-1.5 text-2xl rounded-sm active:scale-95 cursor-pointer bg-red-600">
+                    Apply
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS SECTION -->
+    <div class="flex-1 p-3">
+        <h1 class="text-gray-600 text-2xl pt-13 font-semibold">
+            {{product_count}} Items Found
+        </h1>
+
+        <div class="w-full border border-gray-600 mt-4"></div>
+
+        <div class="w-full flex flex-wrap gap-3">
+            {% for product in products %}
+            <div class="w-72 rounded-sm mt-8">
+
+                <!-- IMAGE PART (SAFE VERSION) -->
+                <div class="w-full h-77 border-2 border-gray-500 rounded-t-sm overflow-hidden">
+                    <a href="{{product.get_url}}">
+                        {% if product.images %}
+                            <img src="{{ product.images.url }}" class="w-full h-full object-cover"/>
+                        {% elif product.gallery.first %}
+                            <img src="{{ product.gallery.first.image.url }}" class="w-full h-full object-cover"/>
+                        {% endif %}
+                    </a>
+                </div>
+
+                <!-- DETAILS -->
+                <div class="w-full border-b-2 border-r-2 border-l-2 border-gray-300 p-2 rounded-b-sm">
+                    <a href="{{product.get_url}}">
+                        <p class="text-xl text-gray-900">{{product.product_name}}</p>
+                    </a>
+
+                    <h3 class="text-[24px]">${{product.price}}</h3>
+                     {% if single_product.stock <= 0 %}
+                     <h5 class="text-2xl font-semibold text-red-700">Out of stock</h5>
+                     {% else %}
+                   <a href="{{  product.get_url }}"> <button class="w-full bg-blue-600 text-2xl p-1.5 rounded-lg active:scale-95 cursor-pointer text-white mt-3">
+                        View Deatil
+                    </button></a>
+                    {% endif %}
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+<div class="flex justify-center mb-12">
+    {% if products.has_other_pages %}
+    <nav class="inline-flex -space-x-px rounded-md shadow-sm text-xl">
+
+        {% if products.has_previous %}
+        <a href="?page={{ products.previous_page_number }}"
+           class="px-3 py-2 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100">
+            Previous
+        </a>
+        {% endif %}
+
+        {% for i in products.paginator.page_range %}
+            {% if products.number == i %}
+                <a href="?page={{ i }}"
+                   class="px-3 py-2 text-white bg-blue-500 border border-blue-500">
+                    {{ i }}
+                </a>
+            {% else %}
+                <a href="?page={{ i }}"
+                   class="px-3 py-2 bg-white border border-gray-300 hover:bg-gray-100">
+                    {{ i }}
+                </a>
+            {% endif %}
+        {% endfor %}
+
+        {% if products.has_next %}
+        <a href="?page={{ products.next_page_number }}"
+           class="px-3 py-2 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100">
+            Next
+        </a>
+        {% endif %}
+
+    </nav>
+    {% endif %}
+</div>
+
+{% endblock %}

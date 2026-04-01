@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-100 flex flex-col items-center justify-center p-6">
+
+  <!-- Completed Order Circle -->
+  <div class="flex flex-col items-center bg-white shadow-lg rounded-xl p-12">
+    
+    <!-- Circle with Check -->
+    <div class="w-40 h-40 rounded-full bg-green-500 flex items-center justify-center mb-6 shadow-lg">
+      <i class="fas fa-check text-white text-6xl"></i>
+    </div>
+
+    <!-- Success Text -->
+    <h1 class="text-3xl font-bold text-gray-800 mb-2 text-center">Order Completed!</h1>
+    <p class="text-gray-600 mb-6 text-center">Your order has been successfully placed and is on its way.</p>
+
+    <!-- Buttons -->
+    <div class="flex flex-col sm:flex-row gap-4">
+      <a href="{% url 'tracking'%}" 
+         class="bg-blue-600 hover:bg-blue-700 text-lg text-white px-3 py-2 rounded-lg shadow transition text-center w-full sm:w-auto">
+        View Order Details
+      </a>
+      <a href="{% url 'home' %}" 
+         class="bg-gray-200 hover:bg-gray-300 text-lg text-gray-800 px-3 py-2 rounded-lg shadow transition text-center w-full sm:w-auto">
+        Back to Home
+      </a>
+    </div>
+    
+  </div>
+</div>
+{% endblock %}

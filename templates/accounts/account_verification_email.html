@@ -1,0 +1,10 @@
+{% autoescape off %}
+
+<h1>{{user.first_name}}</h1>
+Please Click on Blow link to confirm Your registration
+http://{{domain}} {% url 'activate' uidb64=uid token=token %}
+
+if you think it's not you please Ignor this email
+
+   
+{% endautoescape %}

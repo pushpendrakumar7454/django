@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+   {% block content %}
+
+    <!-- sign in page start -->
+      <div class="w-full h-140   p-5 bg-slate-950 ">
+         <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            
+        <div class="w-120 h-100 mt-7 bg-white border-2 border-gray-300 rounded-lg m-auto flex flex-col justify-between p-4">
+            <a href="{% url 'login' %}"><h1 class="text-3xl font-semibold">Sign In</h1></a>
+             {% include 'alert.html' %}
+             <input type="text" name="email" class="outline-none border-2 border-gray-400 p-2 text-2xl rounded-lg w-full text-black"placeholder="Email">
+              <input type="password" name="password" class="outline-none border-2 border-gray-400 p-2 text-2xl rounded-lg w-full text-black"placeholder="Password">
+              <div class="flex justify-between">
+                
+                 
+                <div> <a href="#" class="underline text-blue-700"><p class="text-xl ralative top-3 text-gray-500">Forget Password?</p></a></div>
+              </div>
+              <button class="bg-blue-600 text-2xl p-2 rounded-lg cursor-pointer active:scale-95 text-white">Login</button>
+        </div>
+         </form>
+       <div class="mb-6"> <h3 class="text-center text-xl pt-3 text-gray-600 pb-14">Don't have account? Sign up</h3></div>
+      </div>
+       <!-- sign in page end -->
+    {% endblock %}
+
+    <!--<input type="text" name="lastname"  required class="outline-none border-2 border-gray-400 p-2 text-2xl rounded-lg w-full text-black"placeholder="Last Name">-->
+
+     <!--<div class="flex gap-4">
+            <div>
+            <input type="radio" name="male" class="scale-130"/>
+            <label  class="text-xl text-gray-600">Male</label>
+            </div>
+             <div>
+            <input type="radio" name="male" class="scale-130"/>
+             <label   class="text-xl text-gray-600">Female</label>
+             </div>
+           </div>-->
+   
+    
+            <!-- <div class="flex gap-3">
+            <div class="flex flex-col gap-3">
+                <label class="text-2xl text-gray-600">City</label>
+                <input type="text" name="city"  required class="outline-none border-2 border-gray-400 p-1 text-2xl rounded-lg w-full text-black">
+              
+
+            </div>
+            <div class="flex flex-col gap-3">
+                <label class="text-2xl text-gray-600">Country</label>
+                <select class="w-63 p-2 border-2 border-gray-600 rounded-lg">
+                    <option value="india">United Status</optin>
+                    <option>India</optin>
+                </select>
+            </div>
+           </div> -->

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <div class="pl-8 pt-3  pr-8 flex justify-between">
+           <a href="{% url 'store' %}"> <h1 class="text-3xl font-bold ">Popular Products</h1></a>
+            <a href="{% url 'store' %}"><button class="border-2 p-1 text-2xl border-blue-600 rounded-sm cursor-pointer active:scale-95 text-blue-600 ">See all</button></a>
+        </div>
+        <div class="w-full mb-18  flex justify-evenly flex-wrap items-center p-4 "> 
+      {% for product in products %}
+        <div class="w-79 h-full rounded-sm mt-14">
+           <div class="w-full h-77 border-2 border-gray-500 rounded-t-sm overflow-hidden"> 
+            <a href={{product.get_url}}><img src="{{product.images.url}}" class="w-full h-full object-cover"/></a>
+           </div>
+           <div class="w-full  border-b-2 border-r-2 border-l-2 border-gray-300 p-2 rounded-b-sm">
+             <a href={{product.get_url}}> <p class="text-xl text-gray-900">{{product.product_name}}</p></a>
+            <h3 class="text-[24px]">${{product.price}}</h3>
+           </div>
+        </div>
+
+      {% endfor %}
+    </div>
+    
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="w-full  p-4 bg-blue-100 flex gap-4 ">
+    <div class="w-226  rounded-lg  p-6 bg-blue-200">
+      <div class="flex flex-col gap-2">
+        <div class="w-full p-3  bg-white rounded-lg">
+        <h1 class="text-2xl font-bold"> Billing Address</h1>
+       <div class="border-1 border-gray-600 mt-4"></div>
+       <div class="pt-3 flex flex-col gap-1">
+         <p class="text-2xl text-gray-600">{{order.full_name}} </p>
+        <p class="text-2xl text-gray-600">{{order.full_address}}</p>
+        <p class="text-2xl text-gray-600">{{order.country}}</p>
+        <p class="text-2xl text-gray-600">{{order.city}}</p>
+        <p class="text-2xl text-gray-600">{{order.state}}</p>
+        <p class="text-2xl text-gray-600">{{order.email}}</p>
+         <p class="text-2xl text-gray-600">{{order.phone}}</p>
+        {% if order.order_note %}
+        <p class="text-2xl text-gray-600"><span class="font-bold">Order note</span> :{{order.order_note}}</p2>
+        {% endif %}
+       </div>
+    </div>
+    <div class="w-full p-3 bg-white rounded-lg">
+        <h1 class="text-2xl font-bold"> Payment method</h1>
+       <div class="border-1 border-gray-600 mt-4"></div>
+       <div class="pt-3 flex flex-col gap-2">
+        <p class="text-2xl text-gray-600">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Expedita, ipsam!</p>
+       </div>
+    </div>
+    <div class="w-full p-3 bg-white rounded-lg">
+        <h1 class="text-2xl font-bold">  {% for cart_item in cart_items %}
+                <div class="flex justify-between items-center mt-2 p-4 border-b border-gray-200">
+                    <!-- Product -->
+                    <div class="flex items-center w-2/5 gap-4">
+                        <div class="w-24 h-24 rounded-xl overflow-hidden">
+                            <a href="{{ cart_item.product.get_url }}">
+                                <img src="{{ cart_item.product.images.url }}" class="w-full h-full object-cover" />
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{{ cart_item.product.get_url }}">
+                                <h4 class="text-lg font-semibold text-gray-500">
+                                    {{ cart_item.product.product_name }}
+                                </h4>
+                            </a>
+                            {% if cart_item.variations.all %}
+                                {% for item in cart_item.variations.all %}
+                                <p class="text-gray-700 text-sm">
+                                    {{ item.variations_category | capfirst }} : {{ item.varitions_value | capfirst }}
+                                </p>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="flex flex-col items-center w-147">
+                        <div class="flex gap-6">
+                            <button class="w-14 text-gray-600 p-1 text-2xl active:scale-95 cursor-pointer  border-2 rounded-sm border-gray-600 h-11 ">
+                                {{ cart_item.quantity }}
+                            </button>
+                            <form method="POST" action="{% url 'add_cart' cart_item.product.id %}" class="w-1/3">
+                                {% csrf_token %}
+                                {% for item in cart_item.variations.all %}
+                                <input type="hidden" name="{{ item.variations_category|lower }}" value="{{ item.varitions_value|capfirst }}" />
+                                {% endfor %}
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="w-1/5 text-center">
+                        <h2 class="text-2xl font-semibold">
+                            ${{ cart_item.sub_total }}
+                        </h2>
+                        <p class="text-gray-600 text-lg">
+                            ${{ cart_item.product.price }}
+                        </p>
+                    </div>
+
+                    <!-- Remove Button -->
+                    <div class="w-1/5 text-center">
+                    </div>
+                </div>
+                {% endfor %}
+            </h1>
+       <div class="border-1 border-gray-600 mt-4"></div>
+       <div class="pt-3 flex flex-col gap-2">
+        <p class="text-2xl text-gray-600">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis, quia.</p>
+       </div>
+    </div>
+      </div>
+    </div>
+    <div class="flex items-center justify-center relative top-2">
+      <div class="w-100 bg-white rounded-lg shadow-md p-3">
+        <div class="space-y-2 text-sm text-gray-600">
+          <div class="flex justify-between">
+            <span class="text-2xl">Total price:</span>
+            <span class="font-medium  text-2xl text-gray-800">${{ total }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span  class="text-xl">Tax:</span>
+            <span class="font-medium text-xl text-gray-800">${{tax}}</span>
+          </div>
+          <div class="flex justify-between border-t pt-2 mt-2">
+            <span class="font-semibold text-gray-800 text-xl">Total:</span>
+            <span class="font-semibold text-gray-900 text-xl">${{grand_total}}</span>
+          </div>
+        </div>
+         <div class="p-2">
+            <div class="w-full h-[1px] bg-gray-600"></div>
+        </div>
+        <div class="w-full  flex  justify-between p-3">
+            <div class="w-20 h-13 rounded bg-green-600 overflow-hidden">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.bnBY44TVeoFsZbFj7l5lngHaEK?pid=Api&P=0&h=180" class="w-full h-full object-cover"/>
+
+            </div>
+            <div class="w-20 h-13 rounded bg-green-100 overflow-hidden">
+                <img src="https://www.flickonclick.com/wp-content/uploads/2025/07/images-1-9.jpeg" class="w-full h-full object-cover"/>
+                
+            </div>
+            <div class="w-20 h-13 rounded bg-green-300 overflow-hidden">
+                <img src="https://www.acledabank.com.kh/kh/assets/image/card-upi.jpg" class="w-full h-full object-cover"/>
+            </div>
+            <div class="w-20 h-13 rounded bg-green-900 overflow-hidden">
+                <img src="https://www.edukating.com/files/news/673878069361710172056.png" class="w-full h-full object-cover"/>       
+            </div>
+        </div>
+        <div class="w-full">
+           <select class="w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg">
+            <option disabled selected>Choose Payment Method</option>
+            <option class="text-lg" value="upi">UPI</option>
+            <option class="text-lg">Cash on delivery</option>
+            <option class="text-lg">Bank method</option>
+            </select>
+
+        </div>
+        <div class="space-y-3 mt-5 flex flex-col">
+          <a href="{% url 'payments_success' %}""><button class="w-full text-xl bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-md font-medium transition cursor-pointer active:scale-95">
+            Make Payment
+          </button></a>
+          
+          <a href="{% url 'store' %}"><button class="w-full border border-gray-300 text-gray-700 py-2 rounded-md font-medium hover:bg-gray-100 transition text-xl cursor-pointer active:scale-95">
+            Continue Shopping
+          </button></a>
+        </div>
+
+      </div>
+    </div>
+
+  
+
+</div>
+
+{% endblock %}

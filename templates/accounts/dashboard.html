@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% block content%}
+
+
+<div class="p-6">
+    {% include 'alert.html'%}
+    <div class="max-w-6xl mx-auto bg-white shadow-md rounded-lg flex mt-4">
+
+    <!-- Sidebar -->
+    <div class="w-1/4 border-r bg-gray-50 rounded-l-lg">
+        <div class="bg-blue-600 text-white font-semibold p-4 rounded-tl-lg text-xl">
+            My order history
+        </div>
+        <ul class="text-gray-700">
+            <li class="p-4 border-b hover:bg-gray-100 cursor-pointer text-xl">Transactions</li>
+            <li class="p-4 border-b hover:bg-gray-100 cursor-pointer text-xl">Return and refunds</li>
+            <li class="p-4 border-b hover:bg-gray-100 cursor-pointer text-xl">Settings</li>
+            <li class="p-4 border-b hover:bg-gray-100 cursor-pointer text-xl">My Selling Items</li>
+            <li class="p-4 border-b hover:bg-gray-100 cursor-pointer text-xl">Received orders</li>
+        </ul>
+        <div class="p-4">
+           <a href="{% url 'logout' %}"> <button class="w-full bg-gray-200 hover:bg-gray-300 py-2 rounded-md text-xl active:scale-95 cursor-pointer">
+                Log out
+            </button></a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="w-3/4 p-6">
+
+        <!-- Order Header -->
+        <div class="border rounded-lg p-4 mb-6">
+            <div class="flex justify-between items-center border-b pb-3 mb-3">
+                <div class="flex gap-4">
+                    <p class="font-semibold text-xl">Order ID: 6123456789</p>
+                    <p class=" text-gray-500  text-xl">Order Date: 16 December 2018</p>
+                </div>
+            </div>
+
+            <div class="flex justify-between text-sm">
+                <!-- Delivery -->
+                <div class="w-1/2">
+                    <p class="font-semibold mb-1 text-xl text-gray-600">Delivery to</p>
+                    <p class="text-[18px]">Michael Jackson</p>
+                    <p class="text-[18px]">Phone +1234567890 Email: myname@pixsellz.com</p>
+                    <p class="text-[18px]">Location: Home number, Building name, Street 123, Tashkent, UZB</p>
+                    <p class="text-[18px]">P.O. Box: 100123</p>
+                </div>
+
+                <!-- Payment -->
+                <div class="w-1/3">
+                    <p class="font-semibold mb-1 text-xl">Payment</p>
+                    <p class="text-green-600 font-medium">Visa **** 4216</p>
+                    <p class="text-[18px]">Subtotal: $356</p>
+                    <p class="text-[18px]">Shipping fee: $56</p>
+                    <p class="font-semibold text-[18px]">Total: $456</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product List -->
+
+        <!-- Product Item -->
+        <div class="border rounded-lg mb-4 p-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-gray-200 rounded-sm overflow-hidden">
+                    <img sr="https://images.unsplash.com/photo-1761839258513-099c3121d72d?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <p class="font-semibold text-[18px] text-gray-600">Product name goes here</p>
+                    <p class="text-gray-500 text-[18px]">USD 145</p>
+                </div>
+            </div>
+            <div class="text-[18px]">
+                <p>Seller</p>
+                <p class="font-medium">Nike clothing</p>
+            </div>
+            <div class="flex gap-2">
+                <button class="border border-blue-600 text-[18px] text-blue-600 px-4 py-1 rounded hover:bg-blue-50 active:scale-95 cursor-pointer">
+                    Track order
+                </button>
+                <button class="border border-gray-400 text-gray-700 px-4 py-1 rounded active:scale-95 cursor-pointer font-semibold hover:bg-gray-100">
+                    Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Item 2 -->
+        <div class="border rounded-lg mb-4 p-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-gray-200 rounded"></div>
+                <div>
+                    <p class="font-semibold">Another name goes here</p>
+                    <p class="text-gray-500 text-sm">USD 15</p>
+                </div>
+            </div>
+            <div class="text-sm">
+                <p>Seller</p>
+                <p class="font-medium">ABC shop</p>
+            </div>
+            <div class="flex gap-2">
+                <button class="border border-blue-600 text-blue-600 px-4 py-1 rounded hover:bg-blue-50">
+                    Track order
+                </button>
+                <button class="border border-gray-400 text-gray-700 px-4 py-1 rounded hover:bg-gray-100">
+                    Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Item 3 -->
+        <div class="border rounded-lg p-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-gray-200 rounded"></div>
+                <div>
+                    <p class="font-semibold">The name of the product goes here</p>
+                    <p class="text-gray-500 text-sm">USD 145</p>
+                </div>
+            </div>
+            <div class="text-sm">
+                <p>Seller</p>
+                <p class="font-medium">Walmart</p>
+            </div>
+            <div class="flex gap-2">
+                <button class="border border-blue-600 text-blue-600 px-4 py-1 rounded hover:bg-blue-50">
+                    Track order
+                </button>
+                <button class="border border-gray-400 text-gray-700 px-4 py-1 rounded hover:bg-gray-100">
+                    Details
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+{% endblock%}
